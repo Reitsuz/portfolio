@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 共通変数・リセット --- */
+        :root {
+            --bg-color: #0a0f1d;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f3f4f6;
+            --text-sub: #9ca3af;
+            --accent-primary: #4f46e5; /* インディゴ */
+            --accent-secondary: #06b6d4; /* シアン */
+            --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 背景のネオングロウ演出 */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, rgba(0,0,0,0) 70%);
+            top: -200px;
+            right: -200px;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .bg-glow-2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, rgba(0,0,0,0) 70%);
+            bottom: -100px;
+            left: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- ヘッダー・ナビゲーション --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 100;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* --- ヒーローセクション --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* タイピングエフェクト風のサブテキスト */
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-sub);
+            margin-bottom: 2.5rem;
+            border-right: 2px solid var(--accent-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 3.5s steps(30, end) forwards, blink 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-secondary); }
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--accent-gradient);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.6);
+        }
+
+        /* --- セクション共通設定 --- */
+        section {
+            padding: 8rem 10% 4rem 10%;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        /* --- スクリプトによるフェードイン効果の初期状態 --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- プロジェクトカード（ここがメイン） --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* カードのホバーエフェクト（浮き上がり＋外光） */
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1);
+        }
+
+        /* カード上部の言語アイコン用装飾 */
+        .project-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .project-card p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            color: var(--text-sub);
+            border: 1px solid var(--card-border);
+        }
+
+        .project-link {
+            color: var(--accent-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: #fff;
+        }
+
+        .project-link i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .project-link:hover i {
+            transform: translateX(4px);
+        }
+
+        /* --- About / Skills セクション --- */
+        .about-content {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 3rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .skills-container {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-badge {
+            padding: 0.6rem 1.2rem;
+            background: rgba(79, 70, 229, 0.1);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            color: #a5b4fc;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* --- フッター --- */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 3rem 10%;
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        /* --- レスポンシブ対応 --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            header nav { display: none; } /* モバイル時は簡易化のためナビ非表示 */
+            section { padding: 6rem 5% 3rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="bg-glow-2"></div>
+
+    <header>
+        <div class="logo">PORTFOLIO.</div>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <h1>Hi, I'm a <br><span>Web Engineer.</span></h1>
+        <div style="max-width: 100%;">
+            <div class="hero-subtitle">Welcome to my application showcase.</div>
+        </div>
+        <a href="#projects" class="cta-btn">View My Work</a>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title reveal">Projects</h2>
+        <div class="projects-grid">
+
+            <div class="project-card reveal">
+                <div>
+                    <div class="project-icon"><i class="fab fa-php"></i></div>
+                    <h3>PHP / X風SNSアプリ</h3>
+                    <p>リアルタイム性を意識したコミュニケーションプラットフォーム。タイムライン機能やユーザー間のインタラクションなど、モダンなSNSの基本機能を網羅しています。</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Vanilla JS</span>
+                    </div>
+                </div>
+                <a href="https://x-app-ojj4.onrender.com" target="_blank" class="project-link">
+                    Launch Application <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card reveal">
+                <div>
+                    <div class="project-icon"><i class="fab fa-java"></i></div>
+                    <h3>Java / 簡易ECサイト</h3>
+                    <p>堅牢なアーキテクチャで構築されたオンラインショッピングモール。商品のブラウジングから、カート管理、疑似決済処理までの一連のトランザクションを制御しています。</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Spring Boot</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                    </div>
+                </div>
+                <a href="https://ec-neon.onrender.com" target="_blank" class="project-link">
+                    Launch Application <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card reveal">
+                <div>
+                    <div class="project-icon"><i class="fab fa-python"></i></div>
+                    <h3>Python / オセロゲーム</h3>
+                    <p>ロジックにこだわった対戦型オセロ。盤面の評価アルゴリズムやひっくり返る処理を綺麗に抽象化し、WebUI上で軽快に動作するよう実装しています。</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">HTML5 Canvas</span>
+                    </div>
+                </div>
+                <a href="https://othello-yzbs.onrender.com/" target="_blank" class="project-link">
+                    Launch Application <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title reveal">About & Skills</h2>
+        <div class="about-content reveal">
+            <p>複数の主要なバックエンド言語（PHP, Java, Python）を扱い、それぞれの言語特性を活かしたWebアプリケーションの開発を行っています。データベースの設計からネットワークの基礎、フロントエンドの動的制御まで、フルスタックなスキルの習得に向けて日々開発に取り組んでいます。</p>
+            <div class="skills-container">
+                <span class="skill-badge">PHP / Laravel</span>
+                <span class="skill-badge">Java / Spring Boot</span>
+                <span class="skill-badge">Python / Flask</span>
+                <span class="skill-badge">MySQL / PostgreSQL</span>
+                <span class="skill-badge">Network Fundamentals</span>
+                <span class="skill-badge">JavaScript (ES6+)</span>
+                <span class="skill-badge">Git / GitHub</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Developer Portfolio. Hosted on GitHub Pages.</p>
+    </footer>
+
+    <script>
+        // --- スクロール連動アニメーション (Intersection Observer) ---
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const options = {
+            root: null, // ビューポートを基準にする
+            threshold: 0.1, // 要素の10%が見えたら発火
+            rootMargin: "0px 0px -50px 0px" // 画面下部より少し手前で発火させる
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // 一度表示されたら監視を解除
+                }
+            });
+        }, options);
+
+        revealElements.forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
